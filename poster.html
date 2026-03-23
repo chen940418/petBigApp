@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>极简风格装修海报图</title>
+  <style>
+    :root {
+      --bg: #efe7db;
+      --paper: #fbf7f0;
+      --ink: #2f2923;
+      --muted: #6b645c;
+      --line: rgba(184, 174, 163, 0.38);
+      --accent: #a38767;
+      --living: #efe6d7;
+      --bedroom: #e4d3bb;
+      --study: #dcc8aa;
+      --wet: #f2f1ec;
+      --shadow: 0 18px 40px rgba(76, 61, 45, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 34%),
+        linear-gradient(180deg, #f7f3ed 0%, #ede5d9 100%);
+    }
+
+    .poster {
+      width: min(100%, 440px);
+      margin: 0 auto;
+      padding: 14px 12px 28px;
+    }
+
+    .sheet {
+      background: rgba(251, 247, 240, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section {
+      padding: 22px 18px;
+      border-bottom: 1px solid rgba(184, 174, 163, 0.22);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(163, 135, 103, 0.1);
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 14px 0 12px;
+      font-size: 32px;
+      line-height: 1.12;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+    }
+
+    p,
+    li,
+    .kpi span,
+    .label,
+    .footer {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .lead {
+      margin-bottom: 18px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .kpi {
+      padding: 14px 10px;
+      border-radius: 18px;
+      background: #f5efe6;
+      border: 1px solid rgba(184, 174, 163, 0.34);
+    }
+
+    .kpi strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 21px;
+    }
+
+    .hero-visual {
+      margin-top: 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(184, 174, 163, 0.32);
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 40%),
+        linear-gradient(180deg, #faf6ef 0%, #efe8dc 100%);
+      padding: 12px;
+    }
+
+    .scene {
+      position: relative;
+      height: 280px;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .iso {
+      position: absolute;
+      inset: 0;
+      transform: scale(0.93);
+      transform-origin: center center;
+    }
+
+    .room,
+    .item,
+    .wall {
+      position: absolute;
+      transform-style: preserve-3d;
+    }
+
+    .top,
+    .left,
+    .right {
+      position: absolute;
+      border: 1px solid rgba(93, 79, 63, 0.12);
+    }
+
+    .top {
+      transform: skew(-30deg, -16deg);
+      transform-origin: bottom left;
+    }
+
+    .left {
+      transform: skewY(30deg);
+      transform-origin: top right;
+      filter: brightness(0.93);
+    }
+
+    .right {
+      transform: skewX(60deg);
+      transform-origin: top left;
+      filter: brightness(0.86);
+    }
+
+    .room-label {
+      position: absolute;
+      font-size: 12px;
+      color: #40372f;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      z-index: 5;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #f7f1e8;
+      border: 1px solid rgba(184, 174, 163, 0.3);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .palette {
+      display: grid;
+      gap: 10px;
+    }
+
+    .swatch {
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #f8f2e9;
+      border: 1px solid rgba(184, 174, 163, 0.32);
+    }
+
+    .swatch i {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      margin-top: 3px;
+      border: 1px solid rgba(46, 42, 37, 0.08);
+    }
+
+    .swatch strong,
+    .card h3 {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(184, 174, 163, 0.32);
+      background: #faf7f1;
+    }
+
+    .living-card { background: rgba(239, 230, 215, 0.72); }
+    .bedroom-card { background: rgba(228, 211, 187, 0.58); }
+    .study-card { background: rgba(220, 200, 170, 0.58); }
+    .wet-card { background: rgba(242, 241, 236, 0.9); }
+
+    .tips {
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tips li {
+      position: relative;
+      padding: 12px 12px 12px 38px;
+      border-radius: 18px;
+      background: #f8f2e9;
+      border: 1px solid rgba(184, 174, 163, 0.32);
+    }
+
+    .tips li::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 17px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ccb495 0%, #a38767 100%);
+      box-shadow: 0 0 0 5px rgba(163, 135, 103, 0.12);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px 8px 0;
+      font-size: 12px;
+    }
+
+    @media (max-width: 360px) {
+      .kpis {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <article class="sheet">
+      <section class="section">
+        <div class="eyebrow">POSTER EDITION / 极简风格</div>
+        <h1>极简风格装修海报图</h1>
+        <p class="lead">
+          这是一个适合手机直接浏览和截图分享的长图版方案。整体围绕暖白墙面、浅橡木地面、
+          低重心家具、通顶收纳与无主灯设计展开，重点放大大客餐厅的开阔感。
+        </p>
+
+        <div class="kpis">
+          <div class="kpi">
+            <strong>46㎡</strong>
+            <span>客餐厅是视觉核心</span>
+          </div>
+          <div class="kpi">
+            <strong>暖白</strong>
+            <span>墙顶一体更通透</span>
+          </div>
+          <div class="kpi">
+            <strong>原木</strong>
+            <span>统一地面更完整</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>三维整体风格</h2>
+        <p class="lead">下面这张海报主视觉，用立体化块面和主要家具体量表达整屋极简风格关系。</p>
+
+        <div class="hero-visual">
+          <div class="scene">
+            <div class="iso">
+              <div class="room" style="left:20px;top:18px;width:104px;height:70px;">
+                <div class="top" style="width:104px;height:70px;background:#e4d3bb;"></div>
+                <div class="left" style="top:70px;left:0;width:28px;height:70px;background:#d7c4a8;"></div>
+                <div class="right" style="top:0;left:104px;width:28px;height:104px;background:#cdb692;"></div>
+              </div>
+              <div class="room" style="left:128px;top:18px;width:60px;height:70px;">
+                <div class="top" style="width:60px;height:70px;background:#f2f1ec;"></div>
+                <div class="left" style="top:70px;left:0;width:20px;height:60px;background:#e8e6df;"></div>
+                <div class="right" style="top:0;left:60px;width:20px;height:70px;background:#dbd7d0;"></div>
+              </div>
+              <div class="room" style="left:196px;top:18px;width:102px;height:78px;">
+                <div class="top" style="width:102px;height:78px;background:#e9dcc8;"></div>
+                <div class="left" style="top:78px;left:0;width:24px;height:72px;background:#dcccb6;"></div>
+                <div class="right" style="top:0;left:102px;width:24px;height:92px;background:#cfbca0;"></div>
+              </div>
+              <div class="room" style="left:306px;top:30px;width:58px;height:52px;">
+                <div class="top" style="width:58px;height:52px;background:#f2f1ec;"></div>
+                <div class="left" style="top:52px;left:0;width:17px;height:46px;background:#e4e2dc;"></div>
+                <div class="right" style="top:0;left:58px;width:17px;height:58px;background:#d6d2ca;"></div>
+              </div>
+              <div class="room" style="left:18px;top:100px;width:62px;height:46px;">
+                <div class="top" style="width:62px;height:46px;background:#f2f1ec;"></div>
+                <div class="left" style="top:46px;left:0;width:16px;height:44px;background:#e5e3de;"></div>
+                <div class="right" style="top:0;left:62px;width:16px;height:46px;background:#dad6cf;"></div>
+              </div>
+              <div class="room" style="left:22px;top:156px;width:108px;height:92px;">
+                <div class="top" style="width:108px;height:92px;background:#e4d3bb;"></div>
+                <div class="left" style="top:92px;left:0;width:28px;height:84px;background:#d8c4a7;"></div>
+                <div class="right" style="top:0;left:108px;width:28px;height:110px;background:#cab18d;"></div>
+              </div>
+              <div class="room" style="left:132px;top:96px;width:210px;height:150px;">
+                <div class="top" style="width:210px;height:150px;background:#efe6d7;"></div>
+                <div class="left" style="top:150px;left:0;width:40px;height:150px;background:#dfd3c2;"></div>
+                <div class="right" style="top:0;left:210px;width:40px;height:182px;background:#d2c2ae;"></div>
+              </div>
+              <div class="room" style="left:294px;top:156px;width:92px;height:92px;">
+                <div class="top" style="width:92px;height:92px;background:#dcc8aa;"></div>
+                <div class="left" style="top:92px;left:0;width:24px;height:88px;background:#cfba9b;"></div>
+                <div class="right" style="top:0;left:92px;width:24px;height:100px;background:#c1aa88;"></div>
+              </div>
+
+              <div class="item" style="left:156px;top:174px;width:72px;height:28px;">
+                <div class="top" style="width:72px;height:28px;background:#e3d8ca;"></div>
+                <div class="left" style="top:28px;left:0;width:14px;height:26px;background:#d8ccbd;"></div>
+                <div class="right" style="top:0;left:72px;width:14px;height:38px;background:#cbbdaa;"></div>
+              </div>
+              <div class="item" style="left:228px;top:174px;width:30px;height:52px;">
+                <div class="top" style="width:30px;height:52px;background:#e1d7ca;"></div>
+                <div class="left" style="top:52px;left:0;width:12px;height:22px;background:#d5cabc;"></div>
+                <div class="right" style="top:0;left:30px;width:12px;height:30px;background:#c8baa8;"></div>
+              </div>
+              <div class="item" style="left:210px;top:162px;width:22px;height:22px;">
+                <div class="top" style="width:22px;height:22px;background:#c9b49b;"></div>
+                <div class="left" style="top:22px;left:0;width:9px;height:12px;background:#bca689;"></div>
+                <div class="right" style="top:0;left:22px;width:9px;height:18px;background:#af9678;"></div>
+              </div>
+              <div class="item" style="left:146px;top:124px;width:40px;height:40px;">
+                <div class="top" style="width:40px;height:40px;background:#b69574;"></div>
+                <div class="left" style="top:40px;left:0;width:12px;height:20px;background:#a68462;"></div>
+                <div class="right" style="top:0;left:40px;width:12px;height:28px;background:#987452;"></div>
+              </div>
+              <div class="item" style="left:136px;top:190px;width:86px;height:12px;">
+                <div class="top" style="width:86px;height:12px;background:#d3c9be;"></div>
+                <div class="left" style="top:12px;left:0;width:10px;height:12px;background:#c6bbae;"></div>
+                <div class="right" style="top:0;left:86px;width:10px;height:20px;background:#b8aa99;"></div>
+              </div>
+              <div class="item" style="left:316px;top:170px;width:52px;height:16px;">
+                <div class="top" style="width:52px;height:16px;background:#d7c6b0;"></div>
+                <div class="left" style="top:16px;left:0;width:10px;height:16px;background:#c7b59c;"></div>
+                <div class="right" style="top:0;left:52px;width:10px;height:24px;background:#b7a084;"></div>
+              </div>
+
+              <div class="room-label" style="left:176px;top:132px;">客餐厅</div>
+              <div class="room-label" style="left:48px;top:182px;">主卧</div>
+              <div class="room-label" style="left:42px;top:34px;">次卧</div>
+              <div class="room-label" style="left:312px;top:182px;">书房</div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <span><i style="background:var(--living)"></i>公共区</span>
+            <span><i style="background:var(--bedroom)"></i>卧室区</span>
+            <span><i style="background:var(--study)"></i>书房区</span>
+            <span><i style="background:var(--wet)"></i>厨卫阳台</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>配色与材质板</h2>
+        <div class="palette">
+          <div class="swatch">
+            <i style="background:#F3EEE5"></i>
+            <div>
+              <strong>墙面 - 奶油白</strong>
+              <p>客餐厅和卧室统一暖白，减少色块切割，让空间显得更大更安静。</p>
+            </div>
+          </div>
+          <div class="swatch">
+            <i style="background:#DCC5A4"></i>
+            <div>
+              <strong>地面 - 浅橡木</strong>
+              <p>木地板或木纹砖统一铺贴，形成整屋极简且温暖的基础氛围。</p>
+            </div>
+          </div>
+          <div class="swatch">
+            <i style="background:#CEC6BB"></i>
+            <div>
+              <strong>柜体 - 哑光暖灰</strong>
+              <p>鞋柜、餐边柜、电视柜、衣柜尽量统一颜色，降低视觉噪音。</p>
+            </div>
+          </div>
+          <div class="swatch">
+            <i style="background:#7D7A74"></i>
+            <div>
+              <strong>五金 - 雾黑线条</strong>
+              <p>只在灯具、把手、玻璃框等局部出现，作为克制的深色点缀。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>空间落地建议</h2>
+        <div class="grid">
+          <div class="card living-card">
+            <h3>客餐厅</h3>
+            <p>电视背景建议做大留白和悬浮地台，沙发选浅米色低靠背款，餐桌采用圆角岩板桌，突出整屋极简核心气质。</p>
+          </div>
+          <div class="card bedroom-card">
+            <h3>主卧</h3>
+            <p>1.8m 床搭配通顶衣柜，背景墙仅保留灯带或织物层次，不做复杂造型，让卧室更安静耐住。</p>
+          </div>
+          <div class="card bedroom-card">
+            <h3>次卧 / 多功能房</h3>
+            <p>次卧可做榻榻米加书桌，多功能房可做整面柜与折叠沙发床，兼顾客房、亲子和灵活储物。</p>
+          </div>
+          <div class="card study-card">
+            <h3>书房</h3>
+            <p>书房建议采用满墙书柜与悬浮书桌，减少零散家具，让办公区有轻盈、克制的秩序感。</p>
+          </div>
+          <div class="card wet-card">
+            <h3>厨房 / 卫浴 / 阳台</h3>
+            <p>厨房白柜门配灰色台面，卫浴做干湿分离和悬空浴室柜，阳台采用洗烘叠放与家政高柜。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>极简风格细节控制</h2>
+        <ul class="tips">
+          <li>照明建议用防眩筒灯、磁吸轨道和柜体灯带，色温控制在 3000K - 3500K。</li>
+          <li>开放格要少，更多收纳藏进柜体内部；这样从任何角度看，空间都会更干净。</li>
+          <li>建议材质比例控制为 70% 暖白、20% 原木、10% 深色点缀，避免空间显碎。</li>
+        </ul>
+      </section>
+    </article>
+
+    <p class="footer">
+      手机海报版建议打开：<strong>/poster.html</strong><br>
+      也可以直接截图整页，作为沟通参考图发送。
+    </p>
+  </main>
+</body>
+</html>
