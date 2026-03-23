@@ -170,6 +170,139 @@
       margin-bottom: 24px;
     }
 
+    .three-d {
+      margin-bottom: 24px;
+    }
+
+    .scene-panel {
+      padding: 24px;
+    }
+
+    .scene-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+
+    .scene-heading h2 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+
+    .scene-heading p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 15px;
+      max-width: 760px;
+    }
+
+    .scene-badge {
+      flex: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(163, 135, 103, 0.38);
+      background: #f6f1e8;
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .scene-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .scene-stage {
+      min-height: 640px;
+      padding: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(184, 174, 163, 0.36);
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 42%),
+        linear-gradient(180deg, #f9f5ee 0%, #efe8dc 100%);
+      overflow: hidden;
+    }
+
+    #axonometric-view {
+      width: 100%;
+      height: 100%;
+      min-height: 600px;
+      background: transparent;
+      border: 0;
+    }
+
+    .scene-copy {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .scene-note {
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background: #f8f4ed;
+      border: 1px solid rgba(184, 174, 163, 0.38);
+    }
+
+    .scene-note h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .scene-note p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding: 14px 14px 14px 42px;
+      border-radius: 18px;
+      background: #fbf8f2;
+      border: 1px solid rgba(184, 174, 163, 0.35);
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #cdb89a 0%, #a38767 100%);
+      box-shadow: 0 0 0 6px rgba(163, 135, 103, 0.1);
+    }
+
+    .scene-tip {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(163, 135, 103, 0.08);
+      color: var(--accent);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
     .plan {
       padding: 18px;
       overflow: hidden;
@@ -319,7 +452,8 @@
 
     @media (max-width: 1100px) {
       .hero,
-      .board {
+      .board,
+      .scene-layout {
         grid-template-columns: 1fr;
       }
 
@@ -335,6 +469,7 @@
 
       .intro,
       .materials,
+      .scene-panel,
       .spaces,
       .notes {
         padding: 22px 18px;
@@ -343,6 +478,23 @@
       .stats,
       .palette {
         grid-template-columns: 1fr;
+      }
+
+      .scene-heading {
+        display: grid;
+      }
+
+      .scene-badge {
+        justify-self: start;
+      }
+
+      .scene-stage {
+        min-height: 520px;
+        padding: 10px;
+      }
+
+      #axonometric-view {
+        min-height: 480px;
       }
     }
   </style>
@@ -422,6 +574,43 @@
           </div>
         </div>
       </aside>
+    </section>
+
+    <section class="three-d">
+      <article class="card scene-panel">
+        <div class="scene-heading">
+          <div>
+            <h2>三维鸟瞰视图</h2>
+            <p>
+              下面这张三维概念图以“暖白墙面、浅橡木地面、哑光灰柜体”为核心语言，把整个户型抽象成可直观看风格关系的空间模型。
+              重点展示客餐厅主场景、卧室的安静氛围，以及书房、厨房和阳台的功能组织。
+            </p>
+          </div>
+          <div class="scene-badge">3D AXONOMETRIC / OVERVIEW</div>
+        </div>
+
+        <div class="scene-layout">
+          <div class="scene-stage">
+            <svg id="axonometric-view" viewBox="0 0 1100 760" aria-label="极简风格三维鸟瞰图"></svg>
+          </div>
+
+          <aside class="scene-copy">
+            <section class="scene-note">
+              <h3>整体视觉关键词</h3>
+              <p>去吊顶复杂线条、家具低重心、柜体一体化、材质低对比。通过大留白墙面和统一地面，把户型优势集中放大到公共区。</p>
+            </section>
+
+            <ul class="feature-list">
+              <li><strong>客餐厅：</strong>低靠背米色沙发、浅色地毯、圆角餐桌与悬浮电视地台，形成极简核心场景。</li>
+              <li><strong>主卧 / 次卧：</strong>床体、柜体和背景处理尽量压低造型感，用灯带和织物来增加柔和层次。</li>
+              <li><strong>书房：</strong>满墙书柜与悬浮桌板结合，保持轻盈秩序感，适合长期办公或阅读。</li>
+              <li><strong>厨房 / 阳台：</strong>白色柜门、石纹台面、家政柜与洗烘叠放，延续干净克制的功能美学。</li>
+            </ul>
+
+            <p class="scene-tip">如果你想继续深化，我还可以把这个三维视图再升级成“更接近真实效果图”的客厅、主卧、书房透视渲染版本。</p>
+          </aside>
+        </div>
+      </article>
     </section>
 
     <section class="board">
@@ -582,5 +771,315 @@
 
     <p class="footer">文件说明：该页面为可视化初版装修图，可继续扩展为效果图、施工尺寸图或交互式方案页。</p>
   </main>
+
+  <script>
+    (function renderAxonometricView() {
+      const svg = document.getElementById("axonometric-view");
+      if (!svg) return;
+
+      const NS = "http://www.w3.org/2000/svg";
+      const origin = { x: 560, y: 138 };
+      const scaleX = 0.92;
+      const scaleY = 0.52;
+      const scene = [];
+
+      function project(x, y, z) {
+        return {
+          x: origin.x + (x - y) * scaleX,
+          y: origin.y + (x + y) * scaleY - z
+        };
+      }
+
+      function shade(hex, amount) {
+        const value = hex.replace("#", "");
+        const step = amount < 0 ? 0 : 255;
+        const factor = Math.abs(amount);
+        const parts = [0, 2, 4].map((index) => parseInt(value.slice(index, index + 2), 16));
+        const result = parts.map((part) => {
+          const mixed = Math.round(part + (step - part) * factor);
+          return Math.max(0, Math.min(255, mixed)).toString(16).padStart(2, "0");
+        });
+        return "#" + result.join("");
+      }
+
+      function polygon(points, attributes) {
+        const el = document.createElementNS(NS, "polygon");
+        el.setAttribute("points", points.map((point) => `${point.x},${point.y}`).join(" "));
+        Object.entries(attributes).forEach(([key, value]) => el.setAttribute(key, value));
+        return el;
+      }
+
+      function textLabel(text, x, y, z, options) {
+        const point = project(x, y, z);
+        const el = document.createElementNS(NS, "text");
+        el.textContent = text;
+        el.setAttribute("x", point.x);
+        el.setAttribute("y", point.y);
+        el.setAttribute("text-anchor", options.anchor || "middle");
+        el.setAttribute("font-size", options.size || 18);
+        el.setAttribute("font-weight", options.weight || 600);
+        el.setAttribute("fill", options.fill || "#3c352e");
+        el.setAttribute("letter-spacing", options.letterSpacing || "0.02em");
+        scene.push({ depth: (x + y) + 1000, element: el });
+      }
+
+      function addFace(points, attributes, depth) {
+        scene.push({ depth, element: polygon(points, attributes) });
+      }
+
+      function cuboid(spec) {
+        const x = spec.x;
+        const y = spec.y;
+        const w = spec.w;
+        const d = spec.d;
+        const h = spec.h;
+        const fill = spec.fill;
+        const stroke = spec.stroke || "rgba(82, 69, 58, 0.12)";
+        const strokeWidth = spec.strokeWidth || 1.1;
+        const opacity = spec.opacity || 1;
+
+        const top = spec.topFill || shade(fill, 0.08);
+        const left = spec.leftFill || shade(fill, -0.12);
+        const right = spec.rightFill || shade(fill, -0.2);
+
+        const p000 = project(x, y, 0);
+        const p100 = project(x + w, y, 0);
+        const p110 = project(x + w, y + d, 0);
+        const p010 = project(x, y + d, 0);
+
+        const p001 = project(x, y, h);
+        const p101 = project(x + w, y, h);
+        const p111 = project(x + w, y + d, h);
+        const p011 = project(x, y + d, h);
+
+        addFace([p010, p110, p111, p011], {
+          fill: left,
+          stroke,
+          "stroke-width": strokeWidth,
+          opacity
+        }, x + y + d + 0.2);
+
+        addFace([p100, p110, p111, p101], {
+          fill: right,
+          stroke,
+          "stroke-width": strokeWidth,
+          opacity
+        }, x + y + w + 0.3);
+
+        addFace([p001, p101, p111, p011], {
+          fill: top,
+          stroke,
+          "stroke-width": strokeWidth,
+          opacity
+        }, x + y + 0.4);
+      }
+
+      function line(points, attributes, depth) {
+        const el = document.createElementNS(NS, "polyline");
+        el.setAttribute("points", points.map((point) => `${point.x},${point.y}`).join(" "));
+        Object.entries(attributes).forEach(([key, value]) => el.setAttribute(key, value));
+        scene.push({ depth, element: el });
+      }
+
+      const defs = document.createElementNS(NS, "defs");
+      const filter = document.createElementNS(NS, "filter");
+      filter.setAttribute("id", "softShadow");
+      filter.setAttribute("x", "-20%");
+      filter.setAttribute("y", "-20%");
+      filter.setAttribute("width", "140%");
+      filter.setAttribute("height", "140%");
+
+      const blur = document.createElementNS(NS, "feGaussianBlur");
+      blur.setAttribute("in", "SourceAlpha");
+      blur.setAttribute("stdDeviation", "7");
+      blur.setAttribute("result", "blur");
+
+      const offset = document.createElementNS(NS, "feOffset");
+      offset.setAttribute("in", "blur");
+      offset.setAttribute("dx", "0");
+      offset.setAttribute("dy", "8");
+      offset.setAttribute("result", "offsetBlur");
+
+      const flood = document.createElementNS(NS, "feFlood");
+      flood.setAttribute("flood-color", "#796858");
+      flood.setAttribute("flood-opacity", "0.18");
+      flood.setAttribute("result", "shadowColor");
+
+      const composite = document.createElementNS(NS, "feComposite");
+      composite.setAttribute("in", "shadowColor");
+      composite.setAttribute("in2", "offsetBlur");
+      composite.setAttribute("operator", "in");
+      composite.setAttribute("result", "shadow");
+
+      const merge = document.createElementNS(NS, "feMerge");
+      const mergeShadow = document.createElementNS(NS, "feMergeNode");
+      mergeShadow.setAttribute("in", "shadow");
+      const mergeGraphic = document.createElementNS(NS, "feMergeNode");
+      mergeGraphic.setAttribute("in", "SourceGraphic");
+      merge.appendChild(mergeShadow);
+      merge.appendChild(mergeGraphic);
+
+      filter.appendChild(blur);
+      filter.appendChild(offset);
+      filter.appendChild(flood);
+      filter.appendChild(composite);
+      filter.appendChild(merge);
+      defs.appendChild(filter);
+      svg.appendChild(defs);
+
+      const baseShadow = polygon([
+        project(25, 40, -6),
+        project(1020, 40, -6),
+        project(1020, 710, -6),
+        project(25, 710, -6)
+      ], {
+        fill: "rgba(153, 132, 110, 0.08)",
+        stroke: "none"
+      });
+      svg.appendChild(baseShadow);
+
+      const roomSlabs = [
+        { x: 70, y: 60, w: 250, d: 190, h: 16, fill: "#e6d5bb" },
+        { x: 350, y: 60, w: 150, d: 190, h: 16, fill: "#f1efea" },
+        { x: 530, y: 60, w: 230, d: 210, h: 16, fill: "#e9dcc8" },
+        { x: 790, y: 85, w: 130, d: 145, h: 16, fill: "#f6f5f0" },
+        { x: 65, y: 285, w: 150, d: 125, h: 16, fill: "#f3f1ec" },
+        { x: 70, y: 430, w: 255, d: 240, h: 16, fill: "#e5d4bb" },
+        { x: 325, y: 265, w: 520, d: 425, h: 16, fill: "#efe6d7" },
+        { x: 770, y: 430, w: 205, d: 240, h: 16, fill: "#dcc8aa" }
+      ];
+
+      roomSlabs.forEach((room) => cuboid({
+        ...room,
+        topFill: room.fill,
+        leftFill: shade(room.fill, -0.06),
+        rightFill: shade(room.fill, -0.12),
+        stroke: "rgba(112, 97, 82, 0.16)",
+        strokeWidth: 1
+      }));
+
+      const rugs = [
+        { x: 470, y: 500, w: 250, d: 150, h: 2, fill: "#ece2d4" },
+        { x: 95, y: 470, w: 150, d: 110, h: 2, fill: "#eaddca" }
+      ];
+      rugs.forEach((item) => cuboid({ ...item, stroke: "rgba(120, 104, 87, 0.08)" }));
+
+      const furniture = [
+        { x: 138, y: 110, w: 155, d: 104, h: 22, fill: "#d8c3a6" },
+        { x: 288, y: 86, w: 28, d: 150, h: 72, fill: "#cbc3b7" },
+        { x: 365, y: 75, w: 120, d: 26, h: 38, fill: "#d9d6d1" },
+        { x: 365, y: 101, w: 26, d: 132, h: 38, fill: "#d9d6d1" },
+        { x: 575, y: 115, w: 126, d: 72, h: 26, fill: "#ddd0be" },
+        { x: 711, y: 84, w: 32, d: 155, h: 76, fill: "#cac3b8" },
+        { x: 810, y: 102, w: 34, d: 34, h: 70, fill: "#f2f2ee" },
+        { x: 850, y: 102, w: 34, d: 34, h: 70, fill: "#ecebe6" },
+        { x: 93, y: 309, w: 52, d: 34, h: 34, fill: "#d9d7d2" },
+        { x: 165, y: 335, w: 30, d: 54, h: 62, fill: "#f0efeb" },
+        { x: 132, y: 485, w: 128, d: 176, h: 28, fill: "#dfd1be" },
+        { x: 93, y: 440, w: 28, d: 188, h: 76, fill: "#cac2b6" },
+        { x: 420, y: 606, w: 180, d: 24, h: 18, fill: "#d6c7b5" },
+        { x: 470, y: 560, w: 136, d: 60, h: 38, fill: "#e6ddd0" },
+        { x: 608, y: 560, w: 62, d: 100, h: 38, fill: "#e4dacc" },
+        { x: 594, y: 541, w: 56, d: 56, h: 19, fill: "#c8b39a" },
+        { x: 440, y: 365, w: 92, d: 92, h: 30, fill: "#b59472" },
+        { x: 420, y: 340, w: 28, d: 28, h: 26, fill: "#dbd4ca" },
+        { x: 531, y: 340, w: 28, d: 28, h: 26, fill: "#dbd4ca" },
+        { x: 420, y: 458, w: 210, d: 30, h: 84, fill: "#d0c8bd" },
+        { x: 810, y: 454, w: 28, d: 185, h: 82, fill: "#c9c0b4" },
+        { x: 846, y: 532, w: 126, d: 34, h: 30, fill: "#d7c6b0" },
+        { x: 872, y: 585, w: 64, d: 40, h: 28, fill: "#e6ddd0" }
+      ];
+
+      furniture.forEach((item) => cuboid({
+        ...item,
+        topFill: shade(item.fill, 0.03),
+        leftFill: shade(item.fill, -0.08),
+        rightFill: shade(item.fill, -0.16),
+        stroke: "rgba(91, 76, 61, 0.14)",
+        strokeWidth: 0.9
+      }));
+
+      const plants = [
+        { x: 745, y: 610, w: 20, d: 20, h: 36, fill: "#8b9a73" },
+        { x: 930, y: 610, w: 20, d: 20, h: 42, fill: "#87996b" }
+      ];
+      plants.forEach((plant) => {
+        cuboid({
+          ...plant,
+          topFill: shade(plant.fill, 0.04),
+          leftFill: shade(plant.fill, -0.06),
+          rightFill: shade(plant.fill, -0.14),
+          stroke: "rgba(64, 76, 53, 0.18)",
+          strokeWidth: 0.8
+        });
+      });
+
+      const walls = [
+        { x: 58, y: 60, w: 12, d: 610, h: 86 },
+        { x: 70, y: 48, w: 735, d: 12, h: 86 },
+        { x: 790, y: 73, w: 130, d: 12, h: 86 },
+        { x: 908, y: 85, w: 12, d: 145, h: 86 },
+        { x: 58, y: 273, w: 157, d: 12, h: 86 },
+        { x: 58, y: 418, w: 267, d: 12, h: 86 },
+        { x: 58, y: 670, w: 785, d: 12, h: 86 },
+        { x: 770, y: 418, w: 217, d: 12, h: 86 },
+        { x: 975, y: 430, w: 12, d: 252, h: 86 },
+        { x: 325, y: 60, w: 12, d: 210, h: 86 },
+        { x: 500, y: 60, w: 12, d: 210, h: 86 },
+        { x: 760, y: 85, w: 12, d: 185, h: 86 },
+        { x: 215, y: 285, w: 12, d: 125, h: 86 },
+        { x: 325, y: 265, w: 12, d: 405, h: 86 },
+        { x: 770, y: 430, w: 12, d: 240, h: 86 }
+      ];
+
+      walls.forEach((wall) => cuboid({
+        ...wall,
+        fill: "#d9d2c8",
+        topFill: "#ece5da",
+        leftFill: "#cec6bb",
+        rightFill: "#beb5a9",
+        stroke: "rgba(82, 69, 58, 0.18)",
+        strokeWidth: 1
+      }));
+
+      const windowLines = [
+        [project(110, 48, 86), project(265, 48, 86)],
+        [project(390, 48, 86), project(465, 48, 86)],
+        [project(566, 48, 86), project(695, 48, 86)],
+        [project(812, 73, 86), project(885, 73, 86)],
+        [project(118, 670, 86), project(260, 670, 86)],
+        [project(470, 670, 86), project(640, 670, 86)],
+        [project(812, 670, 86), project(928, 670, 86)]
+      ];
+
+      windowLines.forEach((segment, index) => {
+        line(segment, {
+          fill: "none",
+          stroke: "rgba(255, 255, 255, 0.98)",
+          "stroke-width": 11,
+          "stroke-linecap": "round"
+        }, 100 + index);
+      });
+
+      textLabel("客餐厅", 595, 470, 28, { size: 26, weight: 700 });
+      textLabel("主卧", 188, 548, 28, { size: 22, weight: 700 });
+      textLabel("次卧", 187, 150, 28, { size: 20, weight: 700 });
+      textLabel("书房", 870, 553, 28, { size: 20, weight: 700 });
+      textLabel("厨房", 420, 160, 26, { size: 18, weight: 700 });
+      textLabel("多功能房", 635, 160, 26, { size: 18, weight: 700 });
+      textLabel("阳台", 850, 150, 26, { size: 17, weight: 700 });
+
+      textLabel("暖白墙面 + 浅橡木地面", 560, 705, 4, {
+        size: 15,
+        weight: 600,
+        fill: "#8a7866"
+      });
+
+      const group = document.createElementNS(NS, "g");
+      group.setAttribute("filter", "url(#softShadow)");
+      scene.sort((a, b) => a.depth - b.depth).forEach((item) => group.appendChild(item.element));
+      svg.appendChild(group);
+    }());
+  </script>
 </body>
 </html>
