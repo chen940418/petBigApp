@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>极简风格装修方案 - 手机版</title>
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --paper: rgba(252, 249, 244, 0.92);
+      --ink: #2f2a24;
+      --muted: #6d655d;
+      --line: rgba(184, 174, 163, 0.45);
+      --accent: #a38767;
+      --accent-soft: rgba(163, 135, 103, 0.1);
+      --living: #efe6d7;
+      --bedroom: #e5d4bc;
+      --study: #dbc7aa;
+      --wet: #f2f1ec;
+      --shadow: 0 16px 36px rgba(76, 61, 45, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 34%),
+        linear-gradient(180deg, #f8f4ee 0%, #ede6db 100%);
+    }
+
+    .page {
+      width: min(100%, 430px);
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 22px 18px 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: 30px;
+      line-height: 1.12;
+    }
+
+    .hero p,
+    .section-copy,
+    .metric span,
+    .material p,
+    .room p,
+    .tips li,
+    .footer {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .hero p {
+      margin: 0;
+    }
+
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 2px;
+      margin-top: 16px;
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav a {
+      flex: none;
+      text-decoration: none;
+      color: var(--accent);
+      border: 1px solid rgba(163, 135, 103, 0.28);
+      background: #f8f3ea;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .metric {
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: #f6f1e9;
+      border: 1px solid rgba(184, 174, 163, 0.4);
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 21px;
+    }
+
+    .metric span {
+      display: block;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .section {
+      padding: 18px;
+    }
+
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .section-copy {
+      margin: 0 0 14px;
+    }
+
+    .scene-stage {
+      min-height: 320px;
+      border-radius: 20px;
+      border: 1px solid rgba(184, 174, 163, 0.36);
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0) 40%),
+        linear-gradient(180deg, #faf6ef 0%, #efe7db 100%);
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    #mobile-axonometric-view {
+      display: block;
+      width: 100%;
+      min-height: 300px;
+      height: auto;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f7f1e7;
+      border: 1px solid rgba(184, 174, 163, 0.35);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .materials {
+      display: grid;
+      gap: 10px;
+    }
+
+    .material {
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #f8f3eb;
+      border: 1px solid rgba(184, 174, 163, 0.34);
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      margin-top: 3px;
+      border: 1px solid rgba(46, 42, 37, 0.08);
+    }
+
+    .material h3,
+    .room h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .material p,
+    .room p {
+      margin: 0;
+    }
+
+    .rooms {
+      display: grid;
+      gap: 10px;
+    }
+
+    .room {
+      padding: 15px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(184, 174, 163, 0.36);
+      background: #faf7f1;
+    }
+
+    .room.living { background: rgba(239, 230, 215, 0.7); }
+    .room.bedroom { background: rgba(229, 212, 188, 0.56); }
+    .room.study { background: rgba(219, 199, 170, 0.58); }
+    .room.wet { background: rgba(242, 241, 236, 0.9); }
+
+    .tips {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tips li {
+      position: relative;
+      padding: 12px 12px 12px 38px;
+      border-radius: 18px;
+      background: #f8f3eb;
+      border: 1px solid rgba(184, 174, 163, 0.34);
+    }
+
+    .tips li::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 17px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ccb495 0%, #a38767 100%);
+      box-shadow: 0 0 0 5px rgba(163, 135, 103, 0.12);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 6px 8px 0;
+      font-size: 12px;
+    }
+
+    @media (max-width: 360px) {
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card hero">
+      <div class="eyebrow">MOBILE EDITION / 极简风格方案</div>
+      <h1>手机查看版装修图</h1>
+      <p>
+        这是为手机竖屏重新整理的单页版本。核心保留三维整体风格、材质配色和每个房间的落地建议，
+        让你在手机上也能快速看懂这个户型的极简装修方向。
+      </p>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong>46㎡</strong>
+          <span>客餐厅是整屋视觉中心</span>
+        </div>
+        <div class="metric">
+          <strong>暖白</strong>
+          <span>墙顶一体，放大空间感</span>
+        </div>
+        <div class="metric">
+          <strong>原木</strong>
+          <span>统一地面提升完整度</span>
+        </div>
+      </div>
+
+      <nav class="quick-nav">
+        <a href="#view3d">三维总览</a>
+        <a href="#materials">配色材质</a>
+        <a href="#rooms">空间建议</a>
+        <a href="#tips">细节控制</a>
+      </nav>
+    </section>
+
+    <section class="card section" id="view3d">
+      <h2>三维整体风格</h2>
+      <p class="section-copy">
+        用一个轻量的鸟瞰 3D 视图，快速表达全屋的暖白、原木、低重心家具和通顶收纳关系。
+      </p>
+      <div class="scene-stage">
+        <svg id="mobile-axonometric-view" viewBox="0 0 860 620" aria-label="极简风格手机三维鸟瞰图"></svg>
+      </div>
+      <div class="chips">
+        <span class="chip">客餐厅大开间</span>
+        <span class="chip">无主灯</span>
+        <span class="chip">低靠背沙发</span>
+        <span class="chip">悬浮柜体</span>
+      </div>
+    </section>
+
+    <section class="card section" id="materials">
+      <h2>配色与材质</h2>
+      <p class="section-copy">手机上优先记住这 4 个关键词：奶油白、浅橡木、暖灰柜体、雾黑细节。</p>
+      <div class="materials">
+        <article class="material">
+          <span class="swatch" style="background:#F3EEE5"></span>
+          <div>
+            <h3>墙面 - 奶油白</h3>
+            <p>客餐厅和卧室统一暖白墙面，不做复杂背景造型，靠留白营造安静感。</p>
+          </div>
+        </article>
+        <article class="material">
+          <span class="swatch" style="background:#DCC5A4"></span>
+          <div>
+            <h3>地面 - 浅橡木</h3>
+            <p>全屋统一浅木色地板或木纹砖，让公共区和卧室在视觉上更完整。</p>
+          </div>
+        </article>
+        <article class="material">
+          <span class="swatch" style="background:#CEC6BB"></span>
+          <div>
+            <h3>柜体 - 哑光暖灰</h3>
+            <p>玄关柜、电视柜、餐边柜和衣柜尽量统一门板颜色，压低视觉噪音。</p>
+          </div>
+        </article>
+        <article class="material">
+          <span class="swatch" style="background:#7D7A74"></span>
+          <div>
+            <h3>五金 - 雾黑线条</h3>
+            <p>只用在灯具、把手和窄边玻璃框线上，作为极简空间的轻微点缀。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card section" id="rooms">
+      <h2>空间落地建议</h2>
+      <div class="rooms">
+        <article class="room living">
+          <h3>客餐厅</h3>
+          <p>电视墙大留白，配悬浮电视地台；沙发选择浅米色低靠背款，餐桌用圆角岩板桌，整体保持轻和空。</p>
+        </article>
+        <article class="room bedroom">
+          <h3>主卧</h3>
+          <p>1.8m 床搭配通顶衣柜，背景墙只保留灯带或软包织物，不做复杂硬装，重点提升睡眠氛围。</p>
+        </article>
+        <article class="room bedroom">
+          <h3>次卧 / 多功能房</h3>
+          <p>次卧可做榻榻米加书桌，多功能房可做折叠沙发床和整面柜，兼顾客房、亲子或健身场景。</p>
+        </article>
+        <article class="room study">
+          <h3>书房</h3>
+          <p>建议悬浮桌板加满墙书柜，减少独立家具数量，让办公区域看起来更整洁轻盈。</p>
+        </article>
+        <article class="room wet">
+          <h3>厨房 / 卫浴 / 阳台</h3>
+          <p>厨房白柜门配灰色台面，卫浴做干湿分离和悬空浴室柜，阳台叠放洗烘机并设置家政高柜。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card section" id="tips">
+      <h2>极简风格细节控制</h2>
+      <ul class="tips">
+        <li>照明用防眩筒灯、磁吸轨道和柜体灯带，色温控制在 3000K - 3500K。</li>
+        <li>开放格数量尽量少，更多收纳藏进柜体内部，手机看图时也能直观看出空间更整洁。</li>
+        <li>材质比例建议控制为 70% 暖白、20% 原木、10% 深色点缀，避免颜色过多打散风格。</li>
+      </ul>
+    </section>
+
+    <p class="footer">
+      手机访问建议地址：<strong>/mobile.html</strong><br>
+      如果还想更真实，我可以继续做“客厅 / 主卧 / 书房”单独效果图。
+    </p>
+  </main>
+
+  <script>
+    (function renderMobileAxonometricView() {
+      const svg = document.getElementById("mobile-axonometric-view");
+      if (!svg) return;
+
+      const NS = "http://www.w3.org/2000/svg";
+      const origin = { x: 420, y: 118 };
+      const scaleX = 0.72;
+      const scaleY = 0.4;
+      const scene = [];
+
+      function project(x, y, z) {
+        return {
+          x: origin.x + (x - y) * scaleX,
+          y: origin.y + (x + y) * scaleY - z
+        };
+      }
+
+      function shade(hex, amount) {
+        const value = hex.replace("#", "");
+        const target = amount < 0 ? 0 : 255;
+        const factor = Math.abs(amount);
+        return "#" + [0, 2, 4].map((index) => {
+          const part = parseInt(value.slice(index, index + 2), 16);
+          const mixed = Math.round(part + (target - part) * factor);
+          return Math.max(0, Math.min(255, mixed)).toString(16).padStart(2, "0");
+        }).join("");
+      }
+
+      function polygon(points, attrs) {
+        const el = document.createElementNS(NS, "polygon");
+        el.setAttribute("points", points.map((point) => point.x + "," + point.y).join(" "));
+        Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+        return el;
+      }
+
+      function add(depth, el) {
+        scene.push({ depth, el });
+      }
+
+      function cuboid(item) {
+        const { x, y, w, d, h, fill } = item;
+        const top = item.topFill || shade(fill, 0.06);
+        const left = item.leftFill || shade(fill, -0.1);
+        const right = item.rightFill || shade(fill, -0.18);
+        const stroke = item.stroke || "rgba(86, 72, 59, 0.16)";
+
+        const p000 = project(x, y, 0);
+        const p100 = project(x + w, y, 0);
+        const p110 = project(x + w, y + d, 0);
+        const p010 = project(x, y + d, 0);
+        const p001 = project(x, y, h);
+        const p101 = project(x + w, y, h);
+        const p111 = project(x + w, y + d, h);
+        const p011 = project(x, y + d, h);
+
+        add(x + y + d + 0.2, polygon([p010, p110, p111, p011], {
+          fill: left,
+          stroke,
+          "stroke-width": 1
+        }));
+        add(x + y + w + 0.3, polygon([p100, p110, p111, p101], {
+          fill: right,
+          stroke,
+          "stroke-width": 1
+        }));
+        add(x + y + 0.4, polygon([p001, p101, p111, p011], {
+          fill: top,
+          stroke,
+          "stroke-width": 1
+        }));
+      }
+
+      function textLabel(text, x, y, z, size) {
+        const point = project(x, y, z);
+        const el = document.createElementNS(NS, "text");
+        el.textContent = text;
+        el.setAttribute("x", point.x);
+        el.setAttribute("y", point.y);
+        el.setAttribute("text-anchor", "middle");
+        el.setAttribute("font-size", size);
+        el.setAttribute("font-weight", "700");
+        el.setAttribute("fill", "#3b342d");
+        add(x + y + 1000, el);
+      }
+
+      const backdrop = polygon([
+        project(30, 40, -4),
+        project(780, 40, -4),
+        project(780, 560, -4),
+        project(30, 560, -4)
+      ], { fill: "rgba(152, 132, 109, 0.08)", stroke: "none" });
+      svg.appendChild(backdrop);
+
+      [
+        { x: 60, y: 55, w: 170, d: 120, h: 12, fill: "#e6d5bb" },
+        { x: 245, y: 55, w: 98, d: 120, h: 12, fill: "#f2f0ea" },
+        { x: 360, y: 55, w: 160, d: 132, h: 12, fill: "#e9dcc8" },
+        { x: 545, y: 70, w: 88, d: 92, h: 12, fill: "#f6f5ef" },
+        { x: 55, y: 195, w: 100, d: 78, h: 12, fill: "#f2f1ec" },
+        { x: 60, y: 290, w: 176, d: 158, h: 12, fill: "#e5d4bc" },
+        { x: 235, y: 180, w: 360, d: 268, h: 12, fill: "#efe6d7" },
+        { x: 535, y: 290, w: 140, d: 158, h: 12, fill: "#dbc7aa" }
+      ].forEach(cuboid);
+
+      [
+        { x: 105, y: 85, w: 96, d: 66, h: 18, fill: "#d8c3a6" },
+        { x: 205, y: 62, w: 20, d: 95, h: 55, fill: "#cbc3b7" },
+        { x: 260, y: 66, w: 72, d: 18, h: 26, fill: "#dad7d2" },
+        { x: 390, y: 90, w: 84, d: 48, h: 22, fill: "#ded1bf" },
+        { x: 490, y: 63, w: 20, d: 102, h: 58, fill: "#cbc3b8" },
+        { x: 562, y: 82, w: 22, d: 22, h: 52, fill: "#efefeb" },
+        { x: 80, y: 310, w: 92, d: 112, h: 22, fill: "#dfd1be" },
+        { x: 72, y: 296, w: 18, d: 124, h: 58, fill: "#cac2b6" },
+        { x: 302, y: 370, w: 122, d: 42, h: 28, fill: "#e5dccf" },
+        { x: 426, y: 370, w: 46, d: 72, h: 28, fill: "#e3d9cb" },
+        { x: 400, y: 356, w: 38, d: 38, h: 15, fill: "#c9b49b" },
+        { x: 262, y: 233, w: 66, d: 66, h: 22, fill: "#b69574" },
+        { x: 245, y: 215, w: 20, d: 20, h: 18, fill: "#ddd6cb" },
+        { x: 331, y: 215, w: 20, d: 20, h: 18, fill: "#ddd6cb" },
+        { x: 250, y: 315, w: 146, d: 20, h: 60, fill: "#d1c9be" },
+        { x: 560, y: 308, w: 20, d: 118, h: 62, fill: "#c8c0b4" },
+        { x: 585, y: 355, w: 82, d: 24, h: 22, fill: "#d7c6b0" }
+      ].forEach(cuboid);
+
+      [
+        { x: 48, y: 55, w: 12, d: 393, h: 62, fill: "#d8d0c6" },
+        { x: 60, y: 43, w: 460, d: 12, h: 62, fill: "#d8d0c6" },
+        { x: 545, y: 58, w: 88, d: 12, h: 62, fill: "#d8d0c6" },
+        { x: 621, y: 70, w: 12, d: 92, h: 62, fill: "#d8d0c6" },
+        { x: 48, y: 183, w: 107, d: 12, h: 62, fill: "#d8d0c6" },
+        { x: 48, y: 278, w: 188, d: 12, h: 62, fill: "#d8d0c6" },
+        { x: 48, y: 448, w: 547, d: 12, h: 62, fill: "#d8d0c6" },
+        { x: 535, y: 278, w: 152, d: 12, h: 62, fill: "#d8d0c6" },
+        { x: 675, y: 290, w: 12, d: 170, h: 62, fill: "#d8d0c6" }
+      ].forEach((wall) => cuboid({
+        ...wall,
+        topFill: "#ece4d9",
+        leftFill: "#cdc5ba",
+        rightFill: "#beb5a8"
+      }));
+
+      textLabel("客餐厅", 408, 286, 20, 18);
+      textLabel("主卧", 135, 364, 18, 16);
+      textLabel("次卧", 140, 105, 18, 15);
+      textLabel("书房", 590, 360, 18, 15);
+
+      const group = document.createElementNS(NS, "g");
+      scene.sort((a, b) => a.depth - b.depth).forEach((item) => group.appendChild(item.el));
+      svg.appendChild(group);
+    }());
+  </script>
+</body>
+</html>
