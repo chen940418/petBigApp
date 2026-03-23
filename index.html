@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>极简风格装修方案 | 依据户型图</title>
+  <style>
+    :root {
+      --bg: #f4f1eb;
+      --paper: #fcfbf7;
+      --ink: #2e2a25;
+      --muted: #6c655d;
+      --line: #b8aea3;
+      --living: #efe6d7;
+      --bedroom: #e4d3bb;
+      --study: #dcc8aa;
+      --wet: #f8f8f5;
+      --accent: #a38767;
+      --accent-2: #c5b49b;
+      --shadow: 0 20px 40px rgba(76, 61, 45, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 36%),
+        linear-gradient(180deg, #f7f4ee 0%, #efebe3 100%);
+    }
+
+    .page {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: rgba(252, 251, 247, 0.92);
+      border: 1px solid rgba(184, 174, 163, 0.45);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .intro {
+      padding: 30px 32px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(163, 135, 103, 0.1);
+      color: var(--accent);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.08;
+    }
+
+    .intro p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    .stats {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: #f5f0e8;
+      border: 1px solid rgba(184, 174, 163, 0.5);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .materials {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .materials h2,
+    .spaces h2,
+    .notes h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      background: #f7f2eb;
+      border: 1px solid rgba(184, 174, 163, 0.4);
+      border-radius: 18px;
+    }
+
+    .swatch i {
+      display: block;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(46, 42, 37, 0.08);
+      flex: none;
+    }
+
+    .swatch b {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .swatch span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .plan {
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 6px 6px 14px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #f6f2ec;
+      border: 1px solid rgba(184, 174, 163, 0.4);
+    }
+
+    .legend i {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #faf7f2 0%, #f1ece3 100%);
+      border: 1px solid rgba(184, 174, 163, 0.48);
+    }
+
+    .spaces {
+      padding: 28px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .space {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: #f8f5ef;
+      border: 1px solid rgba(184, 174, 163, 0.38);
+    }
+
+    .space h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .space p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .notes {
+      padding: 28px;
+    }
+
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .note {
+      min-height: 158px;
+      padding: 18px;
+      border-radius: 22px;
+      background: #f7f2eb;
+      border: 1px solid rgba(184, 174, 163, 0.38);
+    }
+
+    .note h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .note p {
+      margin: 0;
+      line-height: 1.75;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag {
+      fill: rgba(255, 255, 255, 0.92);
+      stroke: rgba(163, 135, 103, 0.48);
+      stroke-width: 1.2;
+    }
+
+    .room-title {
+      font-size: 24px;
+      font-weight: 700;
+      fill: #2e2a25;
+    }
+
+    .room-sub {
+      font-size: 14px;
+      fill: #6c655d;
+    }
+
+    .note-text {
+      font-size: 13px;
+      fill: #5f574f;
+    }
+
+    .wall {
+      fill: none;
+      stroke: #8d877f;
+      stroke-width: 18;
+      stroke-linejoin: round;
+    }
+
+    .door {
+      fill: none;
+      stroke: rgba(163, 135, 103, 0.82);
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    .window {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.98);
+      stroke-width: 12;
+      stroke-linecap: round;
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .board {
+        grid-template-columns: 1fr;
+      }
+
+      .note-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 18px 14px 30px;
+      }
+
+      .intro,
+      .materials,
+      .spaces,
+      .notes {
+        padding: 22px 18px;
+      }
+
+      .stats,
+      .palette {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <article class="card intro">
+        <div class="eyebrow">MINIMAL HOME / 户型定制方案</div>
+        <h1>极简风格装修图</h1>
+        <p>
+          基于你提供的户型图，我将整屋定位为「暖白 + 原木 + 低对比线条」的极简居住空间。
+          核心思路是保留客餐厅大开间优势，用统一地面、隐形收纳、无主灯照明和少量材质层次，
+          做出开阔、安静、耐看的日常氛围。下方方案页可直接作为和设计师、施工方沟通的初版装修图。
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>暖白</strong>
+            <span>墙顶通刷奶油白，提升通透感</span>
+          </div>
+          <div class="stat">
+            <strong>原木</strong>
+            <span>全屋统一木地板，空间更完整</span>
+          </div>
+          <div class="stat">
+            <strong>藏收纳</strong>
+            <span>通顶柜 + 悬浮柜，弱化视觉杂乱</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="card materials">
+        <h2>材质与配色板</h2>
+        <div class="palette">
+          <div class="swatch">
+            <i style="background:#F3EEE5"></i>
+            <div>
+              <b>墙面 - 奶油白</b>
+              <span>客餐厅、卧室主色，低饱和度且显干净。</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <i style="background:#DCC5A4"></i>
+            <div>
+              <b>地面 - 浅橡木</b>
+              <span>木纹连续铺贴，形成温暖的极简基底。</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <i style="background:#E9E8E3"></i>
+            <div>
+              <b>厨卫 - 雾白石纹</b>
+              <span>600×1200 浅灰白瓷砖，利于反光与清洁。</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <i style="background:#A38767"></i>
+            <div>
+              <b>点缀 - 胡桃木</b>
+              <span>只用于餐桌、边几、灯具局部，控制分量。</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <i style="background:#CEC6BB"></i>
+            <div>
+              <b>柜体 - 哑光暖灰</b>
+              <span>玄关、电视墙与衣柜同色，视觉更统一。</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <i style="background:#7D7A74"></i>
+            <div>
+              <b>五金 - 雾黑细线</b>
+              <span>门把、灯具、玻璃框线全部细窄处理。</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="board">
+      <article class="card plan">
+        <div class="legend">
+          <span><i style="background:var(--living)"></i>公共区</span>
+          <span><i style="background:var(--bedroom)"></i>卧室休憩区</span>
+          <span><i style="background:var(--study)"></i>书房/多功能区</span>
+          <span><i style="background:var(--wet)"></i>厨卫阳台</span>
+        </div>
+
+        <svg viewBox="0 0 1140 820" aria-label="极简风格户型装修示意图">
+          <path class="wall" d="M90 60 H960 V110 H1030 V250 H940 V690 H1040 V760 H760 V710 H80 V430 H110 V300 H80 V60 Z" />
+
+          <rect x="115" y="80" width="250" height="190" rx="12" fill="var(--bedroom)" opacity="0.95" />
+          <rect x="395" y="80" width="150" height="190" rx="12" fill="var(--wet)" opacity="0.95" />
+          <rect x="575" y="80" width="230" height="210" rx="12" fill="var(--bedroom)" opacity="0.88" />
+          <rect x="835" y="105" width="135" height="145" rx="12" fill="var(--wet)" opacity="0.95" />
+          <rect x="110" y="305" width="150" height="125" rx="12" fill="var(--wet)" opacity="0.95" />
+          <rect x="115" y="450" width="255" height="240" rx="12" fill="var(--bedroom)" opacity="0.97" />
+          <rect x="370" y="285" width="520" height="425" rx="12" fill="var(--living)" opacity="0.98" />
+          <rect x="815" y="450" width="205" height="240" rx="12" fill="var(--study)" opacity="0.95" />
+
+          <path class="door" d="M365 268 A62 62 0 0 1 303 330" />
+          <path class="door" d="M805 288 A58 58 0 0 0 863 230" />
+          <path class="door" d="M814 665 A62 62 0 0 1 752 603" />
+          <path class="door" d="M260 305 A48 48 0 0 0 308 257" />
+          <path class="door" d="M261 430 A52 52 0 0 1 209 482" />
+          <path class="door" d="M937 250 A58 58 0 0 1 995 308" />
+
+          <line class="window" x1="170" y1="60" x2="320" y2="60" />
+          <line class="window" x1="430" y1="60" x2="510" y2="60" />
+          <line class="window" x1="635" y1="60" x2="760" y2="60" />
+          <line class="window" x1="870" y1="105" x2="940" y2="105" />
+          <line class="window" x1="150" y1="760" x2="310" y2="760" />
+          <line class="window" x1="520" y1="760" x2="680" y2="760" />
+          <line class="window" x1="865" y1="760" x2="970" y2="760" />
+
+          <g>
+            <text x="240" y="165" text-anchor="middle" class="room-title">次卧</text>
+            <text x="240" y="194" text-anchor="middle" class="room-sub">9.09m² / 榻榻米 + 通顶衣柜</text>
+            <rect x="150" y="212" width="182" height="36" rx="18" class="tag" />
+            <text x="241" y="235" text-anchor="middle" class="note-text">适合儿童房或客卧，留白充足</text>
+          </g>
+
+          <g>
+            <text x="470" y="155" text-anchor="middle" class="room-title">厨房</text>
+            <text x="470" y="184" text-anchor="middle" class="room-sub">约 5.2m² / 一字型高效动线</text>
+            <rect x="410" y="204" width="120" height="34" rx="17" class="tag" />
+            <text x="470" y="226" text-anchor="middle" class="note-text">白柜门 + 灰岩板台面</text>
+          </g>
+
+          <g>
+            <text x="690" y="160" text-anchor="middle" class="room-title">多功能房</text>
+            <text x="690" y="189" text-anchor="middle" class="room-sub">客房 / 亲子房 / 健身角</text>
+            <rect x="610" y="210" width="162" height="36" rx="18" class="tag" />
+            <text x="691" y="233" text-anchor="middle" class="note-text">整面收纳柜 + 折叠沙发床</text>
+          </g>
+
+          <g>
+            <text x="902" y="165" text-anchor="middle" class="room-title">生活阳台</text>
+            <text x="902" y="193" text-anchor="middle" class="room-sub">洗烘叠放 + 清洁柜</text>
+          </g>
+
+          <g>
+            <text x="185" y="368" text-anchor="middle" class="room-title">卫生间</text>
+            <text x="185" y="396" text-anchor="middle" class="room-sub">干湿分离 / 壁龛收纳</text>
+          </g>
+
+          <g>
+            <text x="240" y="548" text-anchor="middle" class="room-title">主卧</text>
+            <text x="240" y="577" text-anchor="middle" class="room-sub">15.41m² / 1.8m 床 + 通顶衣柜</text>
+            <rect x="158" y="603" width="166" height="36" rx="18" class="tag" />
+            <text x="241" y="626" text-anchor="middle" class="note-text">背景墙仅做灯带，不做复杂造型</text>
+          </g>
+
+          <g>
+            <text x="630" y="470" text-anchor="middle" class="room-title">客餐厅</text>
+            <text x="630" y="501" text-anchor="middle" class="room-sub">46.05m² / 极简核心公共区</text>
+
+            <rect x="452" y="553" width="355" height="44" rx="22" class="tag" />
+            <text x="630" y="581" text-anchor="middle" class="note-text">电视墙：微水泥感饰面 + 240mm 悬浮地台 + 隐藏设备线</text>
+
+            <rect x="472" y="366" width="310" height="44" rx="22" class="tag" />
+            <text x="627" y="394" text-anchor="middle" class="note-text">餐厅：圆角岩板餐桌 + 细腿吊灯，靠墙做餐边柜</text>
+
+            <rect x="485" y="630" width="290" height="44" rx="22" class="tag" />
+            <text x="630" y="658" text-anchor="middle" class="note-text">沙发区：浅米色低靠背沙发 + 羊毛地毯 + 单椅点缀</text>
+          </g>
+
+          <g>
+            <text x="918" y="548" text-anchor="middle" class="room-title">书房</text>
+            <text x="918" y="577" text-anchor="middle" class="room-sub">11.34m² / 双人书桌或独立办公</text>
+            <rect x="846" y="603" width="145" height="36" rx="18" class="tag" />
+            <text x="918" y="626" text-anchor="middle" class="note-text">悬浮书桌 + 背墙书柜</text>
+          </g>
+
+          <g>
+            <rect x="787" y="318" width="126" height="62" rx="20" class="tag" />
+            <text x="850" y="343" text-anchor="middle" class="note-text">玄关</text>
+            <text x="850" y="362" text-anchor="middle" class="note-text">通顶鞋柜 + 换鞋凳</text>
+          </g>
+        </svg>
+      </article>
+
+      <aside class="card spaces">
+        <h2>空间落地建议</h2>
+
+        <section class="space">
+          <h3>01. 玄关</h3>
+          <p>入户右侧做 350-400mm 深度的通顶鞋柜，中部留空放钥匙与香薰，下部留 150mm 灯带踢脚，视觉轻盈又实用。</p>
+        </section>
+
+        <section class="space">
+          <h3>02. 客餐厅</h3>
+          <p>吊顶只保留窗帘盒和空调风口，不做复杂层级；地面全铺浅橡木纹砖或木地板，电视背景以大面留白搭配悬浮柜完成极简感。</p>
+        </section>
+
+        <section class="space">
+          <h3>03. 厨房</h3>
+          <p>采用一字型或 L 型高效布局，地柜无拉手反弹器，上柜做到顶；如果条件允许，厨房门可换成窄边玻璃移门，让采光向客餐厅延伸。</p>
+        </section>
+
+        <section class="space">
+          <h3>04. 主卧与次卧</h3>
+          <p>卧室以低饱和暖灰和原木为主，不做满墙硬包。主卧强调睡眠感，次卧可加入榻榻米或靠墙书桌，提高小面积利用率。</p>
+        </section>
+
+        <section class="space">
+          <h3>05. 多功能房 + 书房</h3>
+          <p>顶部右侧房间建议设为客房兼亲子互动区；右下书房采用满墙书柜、悬浮桌板和隐藏打印区，维持轻盈整洁的工作氛围。</p>
+        </section>
+
+        <section class="space">
+          <h3>06. 卫浴与阳台</h3>
+          <p>卫浴区使用白灰大砖、壁龛、悬空浴室柜和无门槛淋浴区；阳台叠放洗烘机并预留家政高柜，减少公共区杂物外露。</p>
+        </section>
+      </aside>
+    </section>
+
+    <section class="card notes">
+      <h2>极简风格细节控制</h2>
+      <div class="note-grid">
+        <article class="note">
+          <h3>照明策略</h3>
+          <p>无主灯优先，公共区以防眩筒灯 + 窄边磁吸轨道 + 柜体灯带构成层次。色温建议控制在 3000K-3500K，保证暖而不黄。</p>
+        </article>
+        <article class="note">
+          <h3>柜体统一</h3>
+          <p>玄关柜、餐边柜、电视柜、衣柜尽量统一门板颜色和竖向分缝，压低视觉噪音；把开放格数量压缩到 10% 以内，减少杂乱感。</p>
+        </article>
+        <article class="note">
+          <h3>材质比例</h3>
+          <p>建议按「70% 暖白、20% 原木、10% 深色点缀」控制，避免材质过多造成碎片化。窗帘、地毯、床品都选亚麻感和哑光材质。</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">文件说明：该页面为可视化初版装修图，可继续扩展为效果图、施工尺寸图或交互式方案页。</p>
+  </main>
+</body>
+</html>
